@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Space-themed color palette */
+  --color-bg-black: #0B0F1A;
+  --color-bg-dark-purple: #1A0B2E;
+  --color-bg-deep-blue: #0D1B2A;
+  --color-accent-light-purple: #A855F7;
+  --color-accent-neon-blue: #38BDF8;
+  --color-accent-soft-white: #E0E7FF;
+
+  /* Derived colors */
+  --color-bg-primary: var(--color-bg-black);
+  --color-bg-secondary: var(--color-bg-dark-purple);
+  --color-bg-tertiary: var(--color-bg-deep-blue);
+  --color-text-primary: var(--color-accent-soft-white);
+  --color-text-secondary: #d4ceff;
+  --color-text-muted: #a89dcc;
+
+  /* Neon glow colors */
+  --color-accent-primary: var(--color-accent-light-purple);
+  --color-accent-secondary: var(--color-accent-neon-blue);
+  --color-accent-bright: #d946ef;
+  --color-accent-glow: #f0abfc;
+
+  /* Additional tones */
+  --color-cyan: var(--color-accent-neon-blue);
+  --color-blue: #3b82f6;
+  --color-pink: #ec4899;
+
+  /* Effects */
+  --glow-soft: 0 0 20px rgba(168, 85, 247, 0.3);
+  --glow-medium: 0 0 40px rgba(168, 85, 247, 0.5);
+  --glow-strong: 0 0 60px rgba(207, 70, 240, 0.4);
+  --shadow-sm: 0 8px 16px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 16px 32px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.6);
+
+  /* Radius and transitions */
+  --radius-lg: 20px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --transition: 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+  --transition-slow: 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--color-bg-black) 0%, var(--color-bg-dark-purple) 25%, var(--color-bg-deep-blue) 50%, #15001a 75%, var(--color-bg-black) 100%);
+  background-attachment: fixed;
+  color: var(--color-text-primary);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Cosmic background effect */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Animated starfield */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(1px 1px at 10px 20px, rgba(224, 231, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 50px 80px, rgba(168, 85, 247, 0.6), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(56, 189, 248, 0.7), transparent),
+    radial-gradient(1px 1px at 30px 60px, rgba(224, 231, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 70px 10px, rgba(168, 85, 247, 0.4), transparent),
+    radial-gradient(1px 1px at 20px 90px, rgba(56, 189, 248, 0.6), transparent),
+    radial-gradient(1px 1px at 80px 70px, rgba(224, 231, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 40px 30px, rgba(168, 85, 247, 0.5), transparent),
+    radial-gradient(1px 1px at 60px 50px, rgba(56, 189, 248, 0.8), transparent),
+    radial-gradient(1px 1px at 100px 100px, rgba(224, 231, 255, 0.6), transparent);
+  background-size: 100px 100px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: min(1160px, 90%);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  padding: 110px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.section__title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 700;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, var(--color-text-primary) 0%, var(--color-accent-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.section__subtitle {
+  color: var(--color-text-secondary);
+  max-width: 640px;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  font-weight: 400;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all var(--transition);
+  cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, #a78bfa 0%, #d946ef 100%);
+  color: #0a0a14;
+  box-shadow: var(--glow-medium), var(--shadow-md);
+  font-weight: 700;
+}
+
+.btn--primary:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glow-strong), 0 20px 40px rgba(207, 70, 240, 0.3);
+}
+
+.btn--secondary {
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: rgba(167, 139, 250, 0.08);
+  color: var(--color-text-primary);
+  backdrop-filter: blur(8px);
+}
+
+.btn--secondary:hover {
+  background: rgba(167, 139, 250, 0.15);
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow: var(--glow-soft);
+  transform: translateY(-2px);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 90px 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 80px 0;
+  }
+}

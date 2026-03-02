@@ -1,0 +1,29 @@
+.footer {
+  padding: 40px 0 48px;
+  border-top: 1px solid rgba(167, 139, 250, 0.1);
+  background: linear-gradient(135deg, rgba(10, 10, 20, 0.95), rgba(15, 15, 30, 0.9));
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.3), transparent);
+}
+
+.footer__content {
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.footer__content strong {
+  color: var(--color-accent-secondary);
+  font-weight: 600;
+}

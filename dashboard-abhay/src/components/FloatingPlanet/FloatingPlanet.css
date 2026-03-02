@@ -1,0 +1,67 @@
+.floating-planet {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  z-index: 2;
+  animation: float 6s ease-in-out infinite;
+}
+
+.planet {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--color-accent-light-purple), var(--color-bg-dark-purple));
+  box-shadow:
+    0 0 40px rgba(168, 85, 247, 0.4),
+    inset -20px -20px 40px rgba(0, 0, 0, 0.3);
+  animation: rotate 20s linear infinite;
+}
+
+.planet-surface {
+  position: absolute;
+  top: 20%;
+  left: 20%;
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.3), transparent);
+}
+
+.planet-atmosphere {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 60%, rgba(168, 85, 247, 0.1));
+}
+
+.planet-shadow {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 70% 70%, rgba(0, 0, 0, 0.2), transparent);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .floating-planet {
+    width: 120px;
+    height: 120px;
+  }
+}

@@ -1,0 +1,94 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 15, 26, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+.navbar__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  gap: 20px;
+}
+
+.navbar__logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.15), rgba(207, 70, 240, 0.1));
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--color-accent-secondary);
+  font-size: 1.2rem;
+  transition: all var(--transition);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.05), 0 0 20px rgba(167, 139, 250, 0.2);
+}
+
+.navbar__logo:hover {
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.25), rgba(207, 70, 240, 0.2));
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.1), 0 0 30px rgba(207, 70, 240, 0.4);
+  transform: translateY(-2px);
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-weight: 500;
+}
+
+.navbar__link {
+  color: var(--color-text-secondary);
+  transition: all var(--transition);
+  position: relative;
+  font-size: 0.95rem;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent-secondary), var(--color-accent-bright));
+  transition: width var(--transition);
+  box-shadow: 0 0 10px rgba(207, 70, 240, 0.5);
+}
+
+.navbar__link:hover {
+  color: var(--color-accent-secondary);
+}
+
+.navbar__link:hover::after {
+  width: 100%;
+}
+
+.navbar__resume {
+  font-size: 0.95rem;
+  background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: #0a0a14;
+  font-weight: 700;
+  transition: all var(--transition);
+  box-shadow: 0 0 20px rgba(167, 139, 250, 0.4);
+}
+
+.navbar__resume:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 40px rgba(207, 70, 240, 0.6);
+}
+
+@media (max-width: 900px) {
+  .navbar__links {
+    display: none;
+  }
+}

@@ -1,0 +1,86 @@
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--color-bg-black) 0%, var(--color-bg-dark-purple) 25%, var(--color-bg-deep-blue) 50%, #15001a 75%, var(--color-bg-black) 100%);
+  background-attachment: fixed;
+  color: var(--color-text-primary);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Glassmorphism card styles */
+.glass-card {
+  background: rgba(26, 11, 46, 0.3);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(168, 85, 247, 0.1);
+  transition: all var(--transition);
+}
+
+.glass-card:hover {
+  border-color: rgba(168, 85, 247, 0.4);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(168, 85, 247, 0.2);
+  transform: translateY(-5px);
+}
+
+/* Section styles */
+.section {
+  padding: 100px 0;
+  position: relative;
+}
+
+.section__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section__title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+  margin-bottom: 50px;
+  background: linear-gradient(135deg, var(--color-accent-light-purple), var(--color-accent-neon-blue));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+}
+
+.section__subtitle {
+  font-size: 1.2rem;
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section {
+    padding: 80px 0;
+  }
+
+  .section__title {
+    font-size: 2rem;
+  }
+
+  .section__container {
+    padding: 0 15px;
+  }
+}

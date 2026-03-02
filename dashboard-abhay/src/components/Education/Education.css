@@ -1,0 +1,182 @@
+.education__header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.education__header .section__subtitle {
+  margin: 0 auto;
+}
+
+.education__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.education__card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px 24px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.08), rgba(21, 21, 48, 0.4));
+  border: 1px solid rgba(167, 139, 250, 0.15);
+  backdrop-filter: blur(32px);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.04), 0 16px 32px rgba(0, 0, 0, 0.3);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.education__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top right,
+    rgba(167, 139, 250, 0.12) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.education__card:hover {
+  transform: translateY(-12px);
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.12), rgba(21, 21, 48, 0.5));
+  border-color: rgba(207, 70, 240, 0.25);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.05), 0 0 40px rgba(207, 70, 240, 0.2);
+}
+
+.education__icon-wrapper {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.2), rgba(207, 70, 240, 0.1));
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  display: grid;
+  place-items: center;
+  transition: all var(--transition);
+  box-shadow: 0 0 20px rgba(167, 139, 250, 0.15);
+}
+
+.education__card:hover .education__icon-wrapper {
+  transform: scale(1.15) rotate(8deg);
+  background: linear-gradient(135deg, rgba(207, 70, 240, 0.3), rgba(167, 139, 250, 0.15));
+  box-shadow: 0 0 40px rgba(207, 70, 240, 0.3);
+}
+
+.education__icon {
+  font-size: 1.8rem;
+  display: block;
+}
+
+.education__card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.education__degree {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.education__institution {
+  color: var(--color-accent-secondary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.education__duration-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.15), rgba(207, 70, 240, 0.08));
+  color: var(--color-accent-secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  width: fit-content;
+  box-shadow: 0 0 15px rgba(167, 139, 250, 0.1);
+}
+
+.education__highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.education__highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.education__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.2), rgba(207, 70, 240, 0.1));
+  color: var(--color-accent-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+}
+
+@media (max-width: 1024px) {
+  .education__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .education__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .education__header {
+    margin-bottom: 40px;
+  }
+
+  .education__card {
+    padding: 28px 20px;
+  }
+
+  .education__degree {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .education__card {
+    padding: 24px 18px;
+    gap: 16px;
+  }
+
+  .education__degree {
+    font-size: 1rem;
+  }
+
+  .education__highlight-item {
+    font-size: 0.9rem;
+  }
+}
